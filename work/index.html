@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peku for Work</title>
+<meta name="description" content="Peku for Work takes care of lunch for teams in San Francisco, from planning to delivery.">
+<link rel="icon" href="/img/peku/wave.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peku">
+<meta property="og:title" content="Peku for Work: team lunch, handled">
+<meta property="og:description" content="Lunch for the whole team, without anyone having to organize it. Launching in San Francisco.">
+<meta property="og:url" content="https://www.heypeku.com/work">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffc83d,#2a2110);--bg:light-dark(#fffdf7,#14110d);--ink:light-dark(#1d1a17,#f6efe2);--soft:light-dark(#5b524a,#c9bfae);
+--tom:#e2412b;--tomd:light-dark(#c9351f,#ff6a52);--card:light-dark(#ffffff,#211c15);--line:light-dark(#efe5d2,#3a3124);--dark:light-dark(#1d1a17,#0c0a08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:1px solid light-dark(#e9b52c,#3a2e14)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px Archivo,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo small{font:600 13px Inter,sans-serif;background:var(--ink);color:var(--sun);padding:3px 8px;border-radius:999px;letter-spacing:0}
+.links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-weight:600;font-size:15px}
+.links a:not(.btn):hover{text-decoration:underline}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--tom);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#c9351f}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--sun)}
+.btn.light{background:#fff;color:#c9351f}
+.btn.light:hover{background:#ffe9e4}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34em;color:light-dark(#3b332b,#e2d7c3)}
+.tag{display:inline-block;font-weight:600;font-size:14px;background:light-dark(#fff3cc,#3a2e14);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.art{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .t{font:800 15px Archivo,sans-serif;color:var(--tomd);margin-bottom:10px}
+.step p{color:var(--soft);margin-top:8px}
+.intro{max-width:40em;color:var(--soft);font-size:18px;margin-top:14px}
+.why{background:var(--card);border-block:1px solid var(--line)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.dot{width:44px;height:44px;border-radius:14px;background:var(--sun);display:grid;place-items:center}
+.dot svg{width:24px;height:24px}
+.item p{color:var(--soft);margin-top:6px}
+.drive{background:var(--tom);color:#fff}
+.drive .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.drive .wrap{grid-template-columns:minmax(0,1fr)}}
+.drive p{font-size:18px;margin-top:16px;max-width:34em;color:#fff3ef}
+.drive ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.drive li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.drive li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#ffc83d;margin-top:9px}
+.contact .wrap{background:var(--dark);color:#f6efe2;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact p{color:#cfc5b4;margin-top:12px;font-size:17px}
+.reach{display:grid;gap:12px}
+.reach .line{background:#2b251e;border-radius:16px;padding:16px 18px;font-weight:600}
+.reach .line a{color:#fff;overflow-wrap:anywhere}.reach .btn{justify-self:start}
+.reach .line span{display:block;font-weight:400;color:#a99f8e;font-size:14px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1180px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Peku for Work home">peku <small>for Work</small></a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#why">For teams</a>
+      <a href="#drive">Drive with us</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Launching in San Francisco</span>
+      <h1>Team lunch, handled.</h1>
+      <p class="lead">Peku for Work takes care of lunch for teams, from planning to delivery, so nobody in the office has to.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Bring Peku to your team</a>
+        <a class="btn ghost" href="#drive">Drive with Peku</a>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 560 460" role="img" aria-label="Illustration of a Peku lunch bag with bowls beside a phone showing today's lunch pick">
+      <defs>
+        <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2412b"/><stop offset="1" stop-color="#c2311d"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4efe6"/></linearGradient>
+        <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e8dcc6"/></linearGradient>
+      </defs>
+      <!-- table -->
+      <ellipse cx="280" cy="420" rx="260" ry="26" fill="#1d1a17" opacity=".12"/>
+      <!-- bag -->
+      <path d="M70 160 L270 160 L290 410 L50 410 Z" fill="url(#bag)"/>
+      <path d="M270 160 L300 176 L318 404 L290 410 Z" fill="#a52817"/>
+      <path d="M120 160 C120 104 220 104 220 160" fill="none" stroke="#1d1a17" stroke-width="12" stroke-linecap="round"/>
+      <rect x="96" y="250" width="148" height="70" rx="14" fill="#ffc83d"/>
+      <text x="170" y="296" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="34" fill="#1d1a17">peku</text>
+      <!-- bowls peeking out -->
+      <ellipse cx="128" cy="160" rx="56" ry="14" fill="#2f7d4f"/>
+      <circle cx="108" cy="154" r="9" fill="#f2b134"/><circle cx="134" cy="150" r="8" fill="#e2412b"/><circle cx="154" cy="156" r="7" fill="#8fc46b"/>
+      <ellipse cx="222" cy="158" rx="50" ry="13" fill="#f3e6c9"/>
+      <rect x="200" y="148" width="40" height="10" rx="5" fill="#c9762e"/><circle cx="246" cy="154" r="6" fill="#2f7d4f"/>
+      <!-- front bowl -->
+      <path d="M40 360 Q40 412 120 414 Q200 412 200 360 Z" fill="url(#bowl)"/>
+      <ellipse cx="120" cy="360" rx="80" ry="16" fill="#f6efe2"/>
+      <ellipse cx="120" cy="358" rx="70" ry="11" fill="#fff8e8"/>
+      <circle cx="94" cy="354" r="10" fill="#e2412b"/><circle cx="118" cy="350" r="9" fill="#8fc46b"/><rect x="132" y="348" width="34" height="9" rx="4.5" fill="#c9762e"/><circle cx="100" cy="362" r="5" fill="#2f7d4f"/>
+      <!-- phone -->
+      <g transform="rotate(6 410 230)">
+        <rect x="318" y="40" width="190" height="370" rx="30" fill="#1d1a17"/>
+        <rect x="330" y="56" width="166" height="338" rx="20" fill="url(#scr)"/>
+        <rect x="390" y="64" width="46" height="8" rx="4" fill="#1d1a17"/>
+        <text x="346" y="104" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#5b524a">peku</text>
+        <rect x="342" y="116" width="142" height="110" rx="14" fill="#fff3cc"/>
+        <text x="354" y="146" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="#1d1a17">Today's lunch</text>
+        <text x="354" y="170" font-family="Inter, sans-serif" font-size="13" fill="#1d1a17">Picked for you</text>
+        <rect x="354" y="184" width="64" height="30" rx="15" fill="#e2412b"/>
+        <text x="386" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#fff">Looks good</text>
+        <rect x="342" y="240" width="142" height="44" rx="12" fill="#ffffff" stroke="#efe5d2"/>
+        <circle cx="360" cy="262" r="7" fill="#2f7d4f"/>
+        <text x="374" y="267" font-family="Inter, sans-serif" font-size="12" fill="#1d1a17">On its way</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">Lunch for the whole team, without anyone having to organize it.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="why band" id="why">
+  <div class="wrap">
+    <div>
+      <h2>Made for small teams</h2>
+      <p class="intro">For teams that want lunch to stop being someone's side job.</p>
+    </div>
+    <div class="list" id="why-list"></div>
+  </div>
+</section>
+
+<section class="drive band" id="drive">
+  <div class="wrap">
+    <div>
+      <h2>Drive with Peku</h2>
+      <p>We're growing our San Francisco delivery team. If you drive in the city and want to work with us, we'd like to hear from you.</p>
+      <div class="cta"><a class="btn light" href="#contact">Get in touch</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 420 260" role="img" aria-label="Illustration of a delivery car carrying a Peku lunch bag">
+      <ellipse cx="210" cy="232" rx="180" ry="14" fill="#000" opacity=".18"/>
+      <path d="M40 190 Q40 150 80 146 L130 100 Q146 86 170 86 L270 86 Q296 86 312 104 L350 146 Q384 150 386 186 L386 204 L40 204 Z" fill="#fffdf7"/>
+      <path d="M140 108 Q150 98 170 98 L216 98 L216 146 L104 146 Z" fill="#bfe3ee"/>
+      <path d="M228 98 L270 98 Q290 98 302 112 L332 146 L228 146 Z" fill="#bfe3ee"/>
+      <rect x="40" y="168" width="346" height="10" fill="#ffc83d"/>
+      <circle cx="110" cy="206" r="28" fill="#1d1a17"/><circle cx="110" cy="206" r="11" fill="#d8d0c2"/>
+      <circle cx="318" cy="206" r="28" fill="#1d1a17"/><circle cx="318" cy="206" r="11" fill="#d8d0c2"/>
+      <rect x="360" y="156" width="20" height="10" rx="4" fill="#ffc83d"/>
+      <path d="M170 40 L250 40 L258 96 L162 96 Z" fill="#1d1a17"/>
+      <rect x="184" y="56" width="52" height="22" rx="6" fill="#ffc83d"/>
+      <text x="210" y="72" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#1d1a17">peku</text>
+    </svg>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Want Peku for your team, or want to drive with us? Send us an email.</p>
+    </div>
+    <div class="reach">
+      <div class="line"><span>Email</span><a id="mail" href="mailto:aolin@heypeku.com">aolin@heypeku.com</a></div>
+      <button class="btn light" id="copy" type="button">Copy email</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Peku · San Francisco</span>
+  <span>Peku for Work: team lunch for small startups</span>
+</footer>
+
+<script>
+{
+  const steps=[
+    ['Tell us about your team','Share how many people, what they like and your budget.'],
+    ['We plan and order','We pick the food and handle the ordering every day.'],
+    ['Lunch arrives','Meals are delivered to your office, ready to eat.'],
+    ['One simple bill','Everything comes on one invoice.']
+  ];
+  document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+  const ico={
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    bowl:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>',
+    bill:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>',
+    snack:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14M9 13h6"/></svg>'
+  };
+  const why=[
+    ['clock','Nobody has to think about lunch','No polls, no one collecting orders. Lunch just shows up.'],
+    ['bowl','More variety','Different food through the week, so the team isn\'t stuck on the same few spots.'],
+    ['bill','One bill for the office','One invoice in place of a pile of separate orders and receipts.']
+  ];
+  document.getElementById('why-list').innerHTML=why.map(w=>`<div class="item"><div class="dot">${ico[w[0]]}</div><div><h3>${w[1]}</h3><p>${w[2]}</p></div></div>`).join('');
+  const cp=document.getElementById('copy');
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aolin@heypeku.com');cp.textContent='Copied'}catch(e){cp.textContent='aolin@heypeku.com'}});
+}
+</script>
+</body>
+</html>
